@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace IC — Documentación Técnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #181818;
+      --surface-2: #1F1F1F;
+      --border: #2A2A2A;
+      --border-strong: #383838;
+      --text-strong: #F0F0F0;
+      --text: #B8B8B8;
+      --text-muted: #7D7D7D;
+      --pre-bg: #161616;
+      --pre-text: #E6E6E6;
+      --accent: #E4000B;
+      --accent-soft: rgba(228, 0, 11, 0.09);
+      --accent-border: rgba(228, 0, 11, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #FFFFFF;
+      --surface: #F7F7F7;
+      --surface-2: #EFEFEF;
+      --border: #E2E2E2;
+      --border-strong: #CCCCCC;
+      --text-strong: #141414;
+      --text: #3D3D3D;
+      --text-muted: #737373;
+      --pre-bg: #F5F5F5;
+      --pre-text: #1A1A1A;
+      --accent: #E4000B;
+      --accent-soft: rgba(228, 0, 11, 0.07);
+      --accent-border: rgba(228, 0, 11, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      border-top: 3px solid var(--accent);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 26px 28px 72px;
+    }
+
+    .doc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      height: 24px;
+      width: auto;
+      color: var(--text-strong);
+      display: block;
+    }
+
+    .doc-top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .doc-top-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .doc-top-meta .dot {
+      color: var(--accent);
+      margin: 0 4px;
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      background: rgba(228, 0, 11, 0.16);
+    }
+
+    .theme-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .title-block {
+      margin-bottom: 30px;
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .title-block h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-strong);
+    }
+
+    .title-block p {
+      margin: 0 0 20px;
+      color: var(--text);
+      font-size: 14.5px;
+      max-width: 800px;
+    }
+
+    .ficha {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+    }
+
+    .ficha-item {
+      padding: 11px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .ficha-item:nth-child(3n) {
+      border-right: none;
+    }
+
+    .ficha-item:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    .ficha-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .ficha-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+
+    .ficha-val a {
+      color: var(--text-strong);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-border);
+      text-underline-offset: 3px;
+    }
+
+    .ficha-val a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .grid-body {
+      display: grid;
+      grid-template-columns: 195px minmax(0, 1fr);
+      align-items: stretch;
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 26px;
+    }
+
+    .side-nav-wrap {
+      padding-right: 22px;
+      min-width: 0;
+    }
+
+    .side-nav {
+      position: sticky;
+      top: 24px;
+    }
+
+    .side-nav-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+
+    .side-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .side-nav li {
+      margin: 0;
+    }
+
+    .side-nav a {
+      display: block;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.12s, border-color 0.12s, background-color 0.12s;
+    }
+
+    .side-nav a:hover {
+      color: var(--text-strong);
+    }
+
+    .side-nav a.active {
+      color: var(--text-strong);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    main {
+      min-width: 0;
+      width: 100%;
+      border-left: 1px solid var(--border);
+      padding-left: 34px;
+    }
+
+    section {
+      min-width: 0;
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    h2 .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    h3 {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-strong);
+      margin: 20px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li::marker {
+      color: var(--accent);
+    }
+
+    li strong {
+      color: var(--text-strong);
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    p code, li code, td code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border: 1px solid var(--border);
+      color: var(--text-strong);
+      overflow-wrap: anywhere;
+    }
+
+    pre {
+      margin: 10px 0 16px;
+      padding: 13px 15px;
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      width: 100%;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .note {
+      border: 1px solid var(--accent-border);
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .note strong {
+      color: var(--text-strong);
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--text-strong);
+      font-weight: 600;
+      font-size: 11.5px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer .accent-mark {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        padding: 20px 16px 48px;
+      }
+      .ficha {
+        grid-template-columns: 1fr 1fr;
+      }
+      .ficha-item:nth-child(3n) {
+        border-right: 1px solid var(--border);
+      }
+      .ficha-item:nth-child(2n) {
+        border-right: none;
+      }
+      .ficha-item:nth-last-child(-n+3) {
+        border-bottom: 1px solid var(--border);
+      }
+      .ficha-item:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+      .grid-body {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .side-nav-wrap {
+        padding-right: 0;
+      }
+      .side-nav {
+        position: static;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 12px 14px;
+      }
+      .side-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+      .side-nav a {
+        padding: 3px 6px;
+        border-left: none;
+      }
+      main {
+        border-left: none;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .ficha {
+        grid-template-columns: 1fr;
+      }
+      .ficha-item {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border) !important;
+      }
+      .ficha-item:last-child {
+        border-bottom: none !important;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; color: #141414; border-top: none; }
+      .page { max-width: 100%; padding: 0; }
+      .side-nav-wrap, .theme-btn { display: none; }
+      .grid-body { display: block; border-top: none; padding-top: 0; }
+      main { border-left: none; padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="doc-top">
+      <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 187.57 39.87" fill="currentColor" aria-label="Instituto Continental">
+        <path d="M46.63,22.42H18a4.61,4.61,0,0,1-.44-2A4.53,4.53,0,0,1,18,18.51H46.63a29,29,0,0,1,.4-3.26H16.34a7.82,7.82,0,0,0,0,10.42H47a28.85,28.85,0,0,1-.4-3.25"></path>
+        <path d="M51.5,36.75H9A26,26,0,0,1,9,4.18H51.5A29.86,29.86,0,0,1,54,.92H7.47A29.3,29.3,0,0,0,7.47,40H54a30.85,30.85,0,0,1-2.53-3.26"></path>
+        <path d="M48,29.58H13.47a15.28,15.28,0,0,1,0-18.25H48A28.48,28.48,0,0,1,49.3,8.08H11.92a18.55,18.55,0,0,0,0,24.76H49.3A29.86,29.86,0,0,1,48,29.58"></path>
+        <path d="M67.93,39.18a6.53,6.53,0,0,1-2.69-3.1,10.89,10.89,0,0,1-.85-4.56,11.36,11.36,0,0,1,.85-4.59A6.7,6.7,0,0,1,68,23.86a8.39,8.39,0,0,1,4.43-1.09,9,9,0,0,1,3,.48,6.6,6.6,0,0,1,2.37,1.39,5.87,5.87,0,0,1,1.44,2,7.26,7.26,0,0,1,.57,2.58H76.9a4.14,4.14,0,0,0-1.26-2.89,4.89,4.89,0,0,0-3.36-1.13,5.11,5.11,0,0,0-2.71.67,4.25,4.25,0,0,0-1.68,1.9,7.09,7.09,0,0,0-.46,1.65,11.77,11.77,0,0,0-.16,2.09,14.66,14.66,0,0,0,.14,2.12,6.4,6.4,0,0,0,.48,1.62,4.13,4.13,0,0,0,1.68,1.91,5.21,5.21,0,0,0,2.71.66,6.22,6.22,0,0,0,1.94-.29,4.32,4.32,0,0,0,1.49-.84,3.9,3.9,0,0,0,1.23-2.93H79.8a6.71,6.71,0,0,1-.53,2.6,5.85,5.85,0,0,1-1.43,2,6.54,6.54,0,0,1-2.39,1.4,9.56,9.56,0,0,1-3,.47,8.56,8.56,0,0,1-4.47-1.09"></path>
+        <path d="M84.32,39.32a5,5,0,0,1-2-2.29,7,7,0,0,1-.59-3,7.14,7.14,0,0,1,.59-3,5,5,0,0,1,2-2.29A6.38,6.38,0,0,1,87.67,28,6.45,6.45,0,0,1,91,28.8a5,5,0,0,1,2,2.29,7.34,7.34,0,0,1,.59,3,7.48,7.48,0,0,1-.59,3,4.88,4.88,0,0,1-2,2.28,6.45,6.45,0,0,1-3.37.82,6.38,6.38,0,0,1-3.35-.83m5.14-1.81a2.62,2.62,0,0,0,1.07-1.21,5.6,5.6,0,0,0,.36-2.23,5.45,5.45,0,0,0-.36-2.22,2.62,2.62,0,0,0-1.07-1.23,3.51,3.51,0,0,0-1.79-.42,3.41,3.41,0,0,0-1.77.42,2.66,2.66,0,0,0-1.06,1.23,5.28,5.28,0,0,0-.38,2.22,5.42,5.42,0,0,0,.38,2.23,2.66,2.66,0,0,0,1.06,1.21,3.23,3.23,0,0,0,1.77.44,3.32,3.32,0,0,0,1.79-.44"></path>
+        <path d="M105.27,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.46,3.46,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73A2.76,2.76,0,0,0,99.1,31a3.34,3.34,0,0,0-.74,2.35v6.53H95.74V28.28h2.62v1.3A4.25,4.25,0,0,1,102,28a4.36,4.36,0,0,1,3.29,1.21"></path>
+        <rect x="118.14" y="28.28" width="2.62" height="11.59"></rect>
+        <path d="M133.05,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.4,3.4,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.34,3.34,0,0,0-.73,2.35v6.53h-2.63V28.28h2.63v1.3A4.23,4.23,0,0,1,129.76,28a4.36,4.36,0,0,1,3.29,1.21"></path>
+        <path d="M145.29,36.65a2.44,2.44,0,0,0,.24-.8h2.6a4.37,4.37,0,0,1-1.37,2.88,5.26,5.26,0,0,1-1.89,1.05,7.55,7.55,0,0,1-2.43.37,7.06,7.06,0,0,1-3.47-.8,4.89,4.89,0,0,1-2.09-2.27,7.38,7.38,0,0,1-.57-3,9,9,0,0,1,.14-1.63,6.45,6.45,0,0,1,.43-1.37,4.81,4.81,0,0,1,2.05-2.27,7.21,7.21,0,0,1,6.64,0,4.72,4.72,0,0,1,2,2.24,6.61,6.61,0,0,1,.49,1.68,15.51,15.51,0,0,1,.13,2.08H139a4.53,4.53,0,0,0,.36,1.63,2.46,2.46,0,0,0,1.13,1.23,4,4,0,0,0,1.94.43,4.54,4.54,0,0,0,1.37-.19,2.91,2.91,0,0,0,1-.54,2.58,2.58,0,0,0,.51-.69m-6-4.89a3.65,3.65,0,0,0-.31,1.11h6.5a5.73,5.73,0,0,0-.28-1.21,2.7,2.7,0,0,0-1.11-1.18,3.75,3.75,0,0,0-1.83-.4,2.93,2.93,0,0,0-3,1.68"></path>
+        <path d="M160,29.18a4.9,4.9,0,0,1,1.16,3.52v7.17h-2.6V33.22a3.46,3.46,0,0,0-.64-2.29,2.46,2.46,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.34,3.34,0,0,0-.74,2.35v6.53h-2.62V28.28h2.62v1.3A4.25,4.25,0,0,1,156.67,28,4.36,4.36,0,0,1,160,29.18"></path>
+        <path d="M182.9,33.08v6.79h-2.62v-1.3a4.78,4.78,0,0,1-4,1.58,6.17,6.17,0,0,1-2.61-.5,2.91,2.91,0,0,1-1.49-1.46,3.88,3.88,0,0,1-.3-1.56,3.72,3.72,0,0,1,.28-1.52,3.24,3.24,0,0,1,2-1.78,11.67,11.67,0,0,1,3.67-.49h2.41v-.3a5.11,5.11,0,0,0-.05-.75,2.08,2.08,0,0,0-.19-.6c-.35-.76-1.15-1.14-2.41-1.14a4.19,4.19,0,0,0-1.59.26,1.61,1.61,0,0,0-.87.83,2.25,2.25,0,0,0-.17.78h-2.64a3.87,3.87,0,0,1,.33-1.68c.68-1.51,2.31-2.27,4.92-2.27a7.21,7.21,0,0,1,3.1.57,3.41,3.41,0,0,1,1.72,1.77,6.91,6.91,0,0,1,.47,2.77m-2.62,1.8v-.14H178a9.17,9.17,0,0,0-2.15.21,1.5,1.5,0,0,0-1.11.78,1.39,1.39,0,0,0-.14.66,1.7,1.7,0,0,0,.14.71,1.44,1.44,0,0,0,.83.73,3.64,3.64,0,0,0,1.39.24,4,4,0,0,0,1.89-.4A2.4,2.4,0,0,0,180,36.49a4.21,4.21,0,0,0,.29-1.61"></path>
+        <rect x="184.95" y="23.58" width="2.62" height="16.29"></rect>
+        <path d="M121,25.23a1.55,1.55,0,1,0-1.55,1.55A1.55,1.55,0,0,0,121,25.23"></path>
+        <path d="M80,6.41a4.91,4.91,0,0,1,1.15,3.52V17.1h-2.6V10.46a3.42,3.42,0,0,0-.64-2.3,2.44,2.44,0,0,0-2-.73,2.76,2.76,0,0,0-2.13.79,3.39,3.39,0,0,0-.73,2.35V17.1H70.5V5.51h2.62v1.3a4.24,4.24,0,0,1,3.62-1.6A4.37,4.37,0,0,1,80,6.41"></path>
+        <rect x="104.98" y="5.51" width="2.62" height="11.59"></rect>
+        <path d="M85.77,16.89a3.47,3.47,0,0,1-1.69-1.71,4.61,4.61,0,0,1-.38-1.93h2.55a2.34,2.34,0,0,0,.24,1.11,2.22,2.22,0,0,0,2.25,1.13c1.15,0,1.86-.3,2.12-.9A1.59,1.59,0,0,0,91,14a1.54,1.54,0,0,0-.12-.61,1.22,1.22,0,0,0-.53-.57,4.29,4.29,0,0,0-.9-.37c-.35-.1-.85-.21-1.5-.34a8.46,8.46,0,0,1-2.24-.82,2.91,2.91,0,0,1-1.33-1.4,3.18,3.18,0,0,1-.23-1.28A3,3,0,0,1,86,5.74a6.06,6.06,0,0,1,2.67-.53,6.24,6.24,0,0,1,2.69.52,3.25,3.25,0,0,1,1.59,1.53A4.21,4.21,0,0,1,93.23,9H90.75a2.58,2.58,0,0,0-.19-1,1.61,1.61,0,0,0-.75-.73A2.82,2.82,0,0,0,88.59,7c-1,0-1.56.26-1.82.78a1.38,1.38,0,0,0-.09.54,1,1,0,0,0,.09.47,1.28,1.28,0,0,0,.6.62,3.46,3.46,0,0,0,.91.36c.32.09.8.21,1.43.35a11.29,11.29,0,0,1,2.4.88,3.14,3.14,0,0,1,1.36,1.41,3.39,3.39,0,0,1,.23,1.3,4.09,4.09,0,0,1-.28,1.54,3.31,3.31,0,0,1-1.76,1.62,7.39,7.39,0,0,1-3,.55,6.79,6.79,0,0,1-2.92-.56"></path>
+        <path d="M144.69,16.55a5,5,0,0,1-2-2.29,6.9,6.9,0,0,1-.59-2.95,7.07,7.07,0,0,1,.59-3,5.1,5.1,0,0,1,2-2.3,7.31,7.31,0,0,1,6.73,0,5.06,5.06,0,0,1,2,2.3,7.11,7.11,0,0,1,.6,3,7.38,7.38,0,0,1-.6,3,5,5,0,0,1-2,2.28,6.57,6.57,0,0,1-3.37.81,6.34,6.34,0,0,1-3.36-.83m5.14-1.8a2.72,2.72,0,0,0,1.08-1.22,5.58,5.58,0,0,0,.36-2.22,5.47,5.47,0,0,0-.36-2.23,2.64,2.64,0,0,0-1.08-1.23,3.47,3.47,0,0,0-1.78-.42,3.41,3.41,0,0,0-1.77.42,2.68,2.68,0,0,0-1.07,1.23,5.52,5.52,0,0,0-.38,2.23,5.57,5.57,0,0,0,.38,2.22,2.76,2.76,0,0,0,1.07,1.22,3.32,3.32,0,0,0,1.77.43,3.38,3.38,0,0,0,1.78-.43"></path>
+        <path d="M97.73,16.4a4,4,0,0,1-.86-2.87V7.67h-1.8V5.51h1.8V.92h2.6V5.51h3.28V7.67H99.47v5.39a2.23,2.23,0,0,0,.43,1.52,1.78,1.78,0,0,0,1.36.49,5.15,5.15,0,0,0,1.4-.19v2.17a10.32,10.32,0,0,1-2.18.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M112.39,16.4a4,4,0,0,1-.87-2.87V7.67h-1.79V5.51h1.79V.92h2.6V5.51h3.29V7.67h-3.29v5.39a2.22,2.22,0,0,0,.44,1.52,1.76,1.76,0,0,0,1.36.49,5.08,5.08,0,0,0,1.39-.19v2.17a10.23,10.23,0,0,1-2.17.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M107.84,2.47A1.55,1.55,0,1,0,106.29,4a1.55,1.55,0,0,0,1.55-1.55"></path>
+        <path d="M64.39.92h2.73V17.1H64.39Z"></path>
+        <path d="M130.31,5.51V17h-2.59V15.67a4.19,4.19,0,0,1-3.6,1.62,4.37,4.37,0,0,1-3.29-1.2,4.75,4.75,0,0,1-1.16-3.48V5.51h2.59v6.58a3.35,3.35,0,0,0,.64,2.27,2.47,2.47,0,0,0,1.95.73,2.79,2.79,0,0,0,2.13-.8,3.3,3.3,0,0,0,.74-2.32V5.51Z"></path>
+        <path d="M135.25,16.4a4,4,0,0,1-.86-2.87V7.67h-1.8V5.51h1.8V.92H137V5.51h3.28V7.67H137v5.39a2.23,2.23,0,0,0,.43,1.52,1.78,1.78,0,0,0,1.36.49,5.15,5.15,0,0,0,1.4-.19v2.17a10.32,10.32,0,0,1-2.18.24,3.69,3.69,0,0,1-2.75-.89"></path>
+        <path d="M110.7,39.17a4,4,0,0,1-.86-2.87V30.43H108V28.28h1.8V23.69h2.6v4.59h3.29v2.15h-3.29v5.39a2.24,2.24,0,0,0,.44,1.53,1.74,1.74,0,0,0,1.36.48,4.72,4.72,0,0,0,1.39-.19v2.18a10.23,10.23,0,0,1-2.17.24,3.72,3.72,0,0,1-2.76-.89"></path>
+        <path d="M165.39,39.17a4,4,0,0,1-.86-2.87V30.43h-1.8V28.28h1.8V23.69h2.6v4.59h3.29v2.15h-3.29v5.39a2.19,2.19,0,0,0,.44,1.53,1.74,1.74,0,0,0,1.36.48,4.72,4.72,0,0,0,1.39-.19v2.18a10.23,10.23,0,0,1-2.17.24,3.72,3.72,0,0,1-2.76-.89"></path>
+      </svg>
+      <div class="doc-top-right">
+        <span class="doc-top-meta">Documentación Técnica <span class="dot">·</span> Marketing Digital</span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar modo de color"></button>
+      </div>
+    </header>
+
+    <div class="title-block">
+      <div class="kicker">Plataforma de Atribución</div>
+      <h1>Trace IC</h1>
+      <p>Acortador de enlaces, generador de QR y atribución de clics hacia WhatsApp para campañas, portal web, envíos de nurturing y asesores.</p>
+
+      <div class="ficha">
+        <div class="ficha-item">
+          <span class="ficha-label">Producción</span>
+          <span class="ficha-val mono"><a href="https://trace.icontinental.edu.pe/app" target="_blank" rel="noopener">trace.icontinental.edu.pe/app</a></span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Infraestructura</span>
+          <span class="ficha-val">cPanel (build manual subido vía .zip)</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Estado</span>
+          <span class="ficha-val">Operativo en producción</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Frontend</span>
+          <span class="ficha-val">React 19, TypeScript, Vite 6, Tailwind CDN</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Backend / BD</span>
+          <span class="ficha-val">PHP 8 nativo (PDO) + MySQL / MariaDB</span>
+        </div>
+        <div class="ficha-item">
+          <span class="ficha-label">Repositorio</span>
+          <span class="ficha-val mono"><a href="https://github.com/socialmediaic/trace-ic" target="_blank" rel="noopener">socialmediaic/trace-ic</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-body">
+      <div class="side-nav-wrap">
+        <nav class="side-nav" aria-label="Contenido">
+          <p class="side-nav-title">Contenido</p>
+          <ul id="tocList">
+            <li><a class="active" href="#contexto">01. Rol en la captación</a></li>
+            <li><a href="#arquitectura">02. Arquitectura y rutas</a></li>
+            <li><a href="#redireccion">03. Motor de redirección</a></li>
+            <li><a href="#archivos">04. Mapa del código</a></li>
+            <li><a href="#datos">05. Base de datos y API</a></li>
+            <li><a href="#despliegue">06. Modelo de despliegue</a></li>
+            <li><a href="#operacion">07. Operación y diagnóstico</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <main>
+        <section id="contexto">
+          <h2><span class="sec-num">01</span>Rol en el flujo de captación</h2>
+          <p>
+            Intermedia todos los enlaces hacia WhatsApp antes de que la conversación llegue a Chattigo y Dynamics CRM. En lugar de publicar URLs directas de <code>wa.me</code> en pauta, landings o correos, se publican enlaces bajo <code>trace.icontinental.edu.pe</code> para registrar el clic real y construir de forma uniforme el mensaje inicial con el que entra el postulante.
+          </p>
+          <ul>
+            <li><strong>Acortador determinista y QR:</strong> Genera identificadores cortos tipo <code>/ic-7zdcqk</code> mediante hash FNV-1a sobre la combinación de canal, subcanal, campaña, carrera y periodo, además de renderizar el QR en SVG y PNG en cliente.</li>
+            <li><strong>Contrato con Chattigo / reportes MQL:</strong> El mensaje generado termina siempre con el código de atención <code>{CAMPAÑA}_{PERIODO}</code> (ej. <code>PRESENCIAL_202710</code>). Ese sufijo es el que luego leen los paneles de lectura de pauta y los flujos de atribución comercial.</li>
+            <li><strong>Desvío directo por asesor:</strong> Cuando el enlace es del canal <code>asesor_prospector</code>, el backend consulta el celular asignado al asesor en base de datos y dirige el chat a su línea individual en vez del número central.</li>
+          </ul>
+        </section>
+
+        <section id="arquitectura">
+          <h2><span class="sec-num">02</span>Arquitectura y resolución de rutas</h2>
+          <p>
+            Construido con PHP 8 plano (PDO sin frameworks ni dependencias de Composer) y un SPA en React configurado en Vite con <code>base: '/app/'</code> para operar sobre hosting compartido en cPanel y mantener la raíz del dominio libre para los enlaces cortos.
+          </p>
+          <p>El archivo <code>backend/.htaccess</code> gobierna todo el tráfico del subdominio:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30%;">Patrón URL</th>
+                  <th>Resolución en servidor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">/ y /app/*</td>
+                  <td>Redirige la raíz hacia <code>/app/</code> y sirve el SPA compilado (<code>app/index.html</code>).</td>
+                </tr>
+                <tr>
+                  <td class="mono">/api/*</td>
+                  <td>Reescribe hacia <code>api/index.php?endpoint=$1</code>. Las rutas privadas exigen token Bearer firmado con HMAC-SHA256 (vigencia de 7 días).</td>
+                </tr>
+                <tr>
+                  <td class="mono">/{slug}</td>
+                  <td>Si no coincide con un archivo estático real, pasa a <code>redirect.php?slug=$1</code> conservando los query params (<code>[QSA,L]</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Rutas reservadas que no pueden asignarse como slug: <code>app</code>, <code>admin</code>, <code>api</code>, <code>assets</code>, <code>static</code>, <code>login</code>, <code>logout</code>, <code>dashboard</code>, <code>index.php</code>, <code>redirect.php</code> y <code>tracker-snippet.js</code>.
+          </p>
+        </section>
+
+        <section id="redireccion">
+          <h2><span class="sec-num">03</span>Reglas del motor de redirección (<code>backend/redirect.php</code>)</h2>
+          <p>
+            Opera sobre cuatro claves de canal: <code>web_institucional</code> (Orgánico), <code>link_ads</code> (Pauta), <code>mailing_sms_chattigo</code> (Nurturing) y <code>asesor_prospector</code> (Asesor). Permite invocar tanto un código corto almacenado como una ruta maestra sobreescrita por parámetros GET (<code>?subcanal=</code>, <code>?campana=</code>, <code>?carrera=</code>, <code>?periodo=</code>, <code>?tel=</code>).
+          </p>
+
+          <h3>Plantillas de salida hacia <code>api.whatsapp.com/send</code></h3>
+          <pre># Canales Orgánico, Pauta y Nurturing:
+Hola, vengo de {SUBCANAL}, quisiera más información sobre {CARRERA}, en el Instituto y Escuela Superior Continental. Mi código de atención es {CAMPAÑA}_{PERIODO}
+
+# Canal Asesor / Prospector:
+Hola {ASESOR}, quisiera más información sobre {CARRERA}, en el Instituto y Escuela Superior Continental. Mi código de atención es {CAMPAÑA}_{PERIODO}</pre>
+
+          <div class="note">
+            <strong>Acoplamiento aguas abajo:</strong> No alterar la redacción de <code>Mi código de atención es {CAMPAÑA}_{PERIODO}</code> sin coordinar antes con los reportes de Chattigo y CRM, ya que las expresiones regulares de cruce buscan exactamente ese patrón en los historiales de chat.
+          </div>
+
+          <h3>Filtrado de bots y deduplicación</h3>
+          <ul>
+            <li><strong>Clasificación de bots (<code>is_bot = 1</code>):</strong> Descarta métodos <code>HEAD</code>/<code>OPTIONS</code>, User-Agents menores a 12 caracteres, el agente de previsualización de WhatsApp sin cadena <code>Mozilla/</code> y firmas de crawlers de pauta/correo (<code>facebookexternalhit</code>, <code>Facebot</code>, <code>Meta-ExternalAgent</code>, <code>TikTokSpider</code>, <code>Bytespider</code>, <code>TelegramBot</code>, <code>SafeLinks</code>, <code>Googlebot</code>, <code>HeadlessChrome</code>, <code>curl/</code>, etc.).</li>
+            <li><strong>Visitante único diario:</strong> Genera <code>visitor_hash = SHA256(IP | UserAgent | link_id | YYYY-MM-DD | secret_key)</code> priorizando <code>HTTP_CF_CONNECTING_IP</code> detrás de Cloudflare.</li>
+            <li><strong>Ventana antirráfaga (&lt; 3 s):</strong> Si el mismo <code>visitor_hash</code> golpea el mismo enlace con menos de 3 segundos de diferencia, la redirección 302 se ejecuta igual pero el registro entra como <code>is_bot = 1</code> para no duplicar clics humanos por doble toque.</li>
+          </ul>
+        </section>
+
+        <section id="archivos">
+          <h2><span class="sec-num">04</span>Mapa del código relevante</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 35%;">Archivo</th>
+                  <th>Responsabilidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">backend/.htaccess</td>
+                  <td>Router Apache/LiteSpeed y bloqueo de lectura pública sobre <code>config.php</code>, <code>config.example.php</code> y <code>.env</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">backend/redirect.php</td>
+                  <td>Resolución de slugs/parámetros, detección de bots, escritura en <code>click_events</code> y redirección 302.</td>
+                </tr>
+                <tr>
+                  <td class="mono">backend/tracker-snippet.js</td>
+                  <td>Micro-script (&lt; 1 KB) opcional para WordPress/GTM que persiste UTMs en <code>sessionStorage</code> e inyecta <code>?_p=/ruta</code> en enlaces hacia Trace IC.</td>
+                </tr>
+                <tr>
+                  <td class="mono">backend/api/bootstrap.php</td>
+                  <td>Inicialización PDO, CORS y firma/validación stateless de tokens Bearer con <code>hash_hmac('sha256')</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">backend/api/index.php</td>
+                  <td>Controlador único de los 18 endpoints REST y rutina de auto-migración <code>ensureSchemaUpgrades()</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono">database/schema.sql</td>
+                  <td>DDL base para instalaciones limpias (tablas operativas, usuario inicial y semilla con las 14 carreras).</td>
+                </tr>
+                <tr>
+                  <td class="mono">frontend/src/App.tsx</td>
+                  <td>SPA dividida en tres vistas internas: <code>reports</code> (analítica), <code>generator</code> (enlaces/QR) y <code>tools</code> (catálogos, simulador y purga).</td>
+                </tr>
+                <tr>
+                  <td class="mono">frontend/src/types/trace.ts</td>
+                  <td>Contratos TypeScript, generador corto FNV-1a (<code>ic-xxxxxx</code>) y sanitizador de códigos de campaña.</td>
+                </tr>
+                <tr>
+                  <td class="mono">frontend/src/utils/qrGenerator.ts</td>
+                  <td>Implementación propia de matriz QR exportable a SVG y PNG DataURL sin paquetes de terceros.</td>
+                </tr>
+                <tr>
+                  <td class="mono">scripts/build-cpanel.ps1</td>
+                  <td>Script de empaquetado que compila el frontend y ensambla <code>deploy-cpanel/</code> + <code>deploy-cpanel.zip</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="datos">
+          <h2><span class="sec-num">05</span>Base de datos y API interna</h2>
+          <p>
+            MySQL opera en <code>utf8mb4_unicode_ci</code> con huso <code>-05:00</code>. Las evoluciones de esquema no se aplican manualmente en phpMyAdmin: <code>ensureSchemaUpgrades()</code> dentro de <code>api/index.php</code> verifica columnas/tablas en tiempo de ejecución y marca cada versión aplicada en la tabla <code>system_migrations</code>.
+          </p>
+
+          <h3>Estructura de tablas</h3>
+          <ul>
+            <li><strong>Tráfico:</strong> <code>links</code> (configuración del enlace y contadores acumulados) y <code>click_events</code> (detalle por evento con FK en cascada, índices por fecha/campaña, jerarquía, deduplicación y bandera <code>is_purgeable</code>).</li>
+            <li><strong>Control global:</strong> <code>periods</code> almacena los códigos académicos (formato <code>^20[2-3]\d(10|20|30)$</code>); el registro con <code>is_active = 1</code> define el Periodo Global Activo por defecto.</li>
+            <li><strong>Catálogos y acceso:</strong> <code>campaigns</code>, <code>subchannels</code>, <code>careers</code>, <code>advisors</code> (nombre + celular directo), <code>whatsapp_numbers</code>, <code>users</code> (bcrypt) y <code>system_migrations</code>.</li>
+          </ul>
+
+          <h3>Rutas expuestas por <code>api/index.php</code></h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 14%;">Método</th>
+                  <th style="width: 36%;">Endpoint</th>
+                  <th>Función</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">GET</td>
+                  <td class="mono">/api/health</td>
+                  <td>Chequeo público de disponibilidad de PHP y conexión PDO.</td>
+                </tr>
+                <tr>
+                  <td class="mono">POST</td>
+                  <td class="mono">/api/auth/login</td>
+                  <td>Autenticación contra tabla <code>users</code> y emisión del token HMAC.</td>
+                </tr>
+                <tr>
+                  <td class="mono">GET</td>
+                  <td class="mono">/api/state</td>
+                  <td>Carga consolidada de enlaces, métricas agregadas por fechas y todos los catálogos activos.</td>
+                </tr>
+                <tr>
+                  <td class="mono">POST</td>
+                  <td class="mono">/api/links · /api/links/delete</td>
+                  <td>Creación/edición de enlaces acortados y eliminación en cascada.</td>
+                </tr>
+                <tr>
+                  <td class="mono">POST</td>
+                  <td class="mono">/api/periods · /activate · /delete</td>
+                  <td>Alta de periodo, cambio del periodo global activo y borrado (bloqueado si registra uso).</td>
+                </tr>
+                <tr>
+                  <td class="mono">POST</td>
+                  <td class="mono">/api/careers, /campaigns, /subchannels, /advisors, /whatsapp-numbers (+ /delete)</td>
+                  <td>ABM de catálogos consumidos por el generador y el motor de redirección.</td>
+                </tr>
+                <tr>
+                  <td class="mono">POST</td>
+                  <td class="mono">/api/simulate-click · /api/purge-counts</td>
+                  <td>Inyección de tráfico de prueba (<code>is_purgeable = 1</code>) y limpieza selectiva de conteos de test.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="despliegue">
+          <h2><span class="sec-num">06</span>Modelo de despliegue en servidor</h2>
+          <p>
+            No existe integración CI/CD ni despliegue por Git en el hosting. El entorno de producción en cPanel (DocumentRoot del subdominio <code>trace.icontinental.edu.pe</code>) corresponde a un <strong>build compilado y subido manualmente vía archivo <code>.zip</code></strong> desde el Administrador de Archivos.
+          </p>
+          <ul>
+            <li><strong>Empaquetado del artefacto:</strong> El script <code>scripts/build-cpanel.ps1</code> genera el paquete final combinando el build estático de Vite dentro de la subcarpeta <code>app/</code> junto con <code>.htaccess</code>, <code>redirect.php</code>, <code>tracker-snippet.js</code> y <code>api/</code> en la raíz del paquete (<code>deploy-cpanel.zip</code>).</li>
+            <li><strong>Configuración residente en servidor:</strong> Las credenciales MySQL y la llave <code>secret_key</code> viven únicamente en el archivo <code>api/config.php</code> dentro de cPanel (creado a partir de <code>config.example.php</code>). Tanto <code>config.php</code> como <code>deploy-cpanel.zip</code> están excluidos en <code>.gitignore</code> para no exponer secretos en el repositorio público.</li>
+            <li><strong>Actualización por ZIP:</strong> Al descomprimir una nueva versión sobre el DocumentRoot en cPanel, se mantiene intacto <code>api/config.php</code> y se conserva el dotfile <code>.htaccess</code> en la raíz.</li>
+          </ul>
+        </section>
+
+        <section id="operacion">
+          <h2><span class="sec-num">07</span>Operación y diagnóstico</h2>
+          <ul>
+            <li><strong>Apertura de nuevo ciclo de admisión:</strong> Cada cambio de periodo académico (ej. <code>202720</code>) se activa desde la pestaña <em>Herramientas → Periodos</em> marcando el código como activo global, sin modificar código ni redesplegar.</li>
+            <li><strong>Limpieza de pruebas internas:</strong> Los eventos generados por el simulador o marcados con <code>is_purgeable = 1</code> se depuran desde <em>Herramientas → Purgar datos de prueba</em> (<code>POST /api/purge-counts</code>).</li>
+            <li><strong>Cabecera Authorization en Apache/CGI:</strong> Si en un entorno cPanel las peticiones autenticadas devuelven <code>401</code> tras el login, Apache está filtrando el header Bearer; <code>bootstrap.php</code> contempla <code>REDIRECT_HTTP_AUTHORIZATION</code>, complementable con <code>SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1</code> en <code>.htaccess</code>.</li>
+            <li><strong>Slugs devolviendo 404:</strong> Indica ausencia del archivo oculto <code>.htaccess</code> en la raíz del subdominio tras una extracción sin dotfiles visibles.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <span>Instituto Continental · Documentación Técnica</span>
+      <span class="accent-mark">socialmediaic/trace-ic</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const sunSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>';
+      const moonSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      const saved = localStorage.getItem('ic_doc_theme') || 'dark';
+
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('ic_doc_theme', t);
+        btn.innerHTML = t === 'dark' ? sunSvg : moonSvg;
+        btn.setAttribute('title', t === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      }
+      setTheme(saved);
+
+      btn.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      const links = document.querySelectorAll('#tocList a');
+      const secs = document.querySelectorAll('main section');
+      const obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            links.forEach(function (a) {
+              a.classList.toggle('active', a.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -75% 0px' });
+
+      secs.forEach(function (s) { obs.observe(s); });
+    })();
+  </script>
+</body>
+</html>

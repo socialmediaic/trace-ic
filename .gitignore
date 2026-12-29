@@ -1,0 +1,28 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# credenciales locales / servidor
+backend/api/config.php
+deploy-cpanel/api/config.php
+deploy-cpanel.zip
+.env
+.env.*
+
+# vistas auxiliares y sistema
+.agent/
+.agents/
+.impeccable/
+.claude/
+.cursor/
+.mcp.json
+AGENTS.md
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+metadata.json
+docs/ARQUITECTURA_Y_DECISIONES.md
+docs/GUIA_DESPLIEGUE_CPANEL.md
+.DS_Store
+Thumbs.db
+*.log
